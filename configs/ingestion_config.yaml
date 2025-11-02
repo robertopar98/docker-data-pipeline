@@ -1,0 +1,18 @@
+sources:
+  - name: customers
+    file_path: /opt/spark/data/sample*.csv
+    file_format: csv
+    read_options:
+      header: true
+      delimiter: ","
+      inferSchema: false
+    target_table: bronze_customers
+    schema:
+      - name: id
+        type: string
+      - name: name
+        type: string
+      - name: email
+        type: string
+    mode: overwrite
+    archive: False

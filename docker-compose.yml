@@ -15,8 +15,14 @@ services:
   spark:
     build: ./spark
     container_name: spark
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/dwh
+      - DB_USER=admin
+      - DB_PASSWORD=admin
     volumes:
       - ./spark/jobs:/opt/spark/jobs
       - ./data:/opt/spark/data
+      - ./configs:/opt/spark/configs
+      - ./spark/conf/log4j2.properties:/opt/spark/conf/log4j2.properties
     depends_on:
       - postgres
