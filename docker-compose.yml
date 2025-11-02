@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: dwh
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  spark:
+    build: ./spark
+    container_name: spark
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/dwh
+      - DB_USER=admin
+      - DB_PASSWORD=admin
+    volumes:
+      - ./spark/jobs:/opt/spark/jobs
+      - ./data:/opt/spark/data
+      - ./configs:/opt/spark/configs
+      - ./spark/conf/log4j2.properties:/opt/spark/conf/log4j2.properties
+    depends_on:
+      - postgres
